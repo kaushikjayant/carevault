@@ -1,0 +1,790 @@
+[
+ {
+  "epic": "1. Accounts & access",
+  "title": "Email + password sign-up and sign-in",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** patient or doctor\n**I want** to create an account with email and password\n**So that** my records are private to me\n\n**Acceptance criteria**\n- [x] Passwords hashed with PBKDF2\n- [x] Session cookie is httponly\n- [x] Duplicate email rejected\n- [x] Doctors must give a registration number",
+  "tags": [
+   "auth"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Google and Facebook sign-in",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** to sign in with Google or Facebook\n**So that** I do not need another password\n\n**Acceptance criteria**\n- [x] OAuth 2.0 flow via authlib\n- [x] Buttons disabled with a clear message until server keys are set\n- [x] Account created on first sign-in",
+  "tags": [
+   "auth",
+   "needs-keys"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Role separation: patient vs doctor",
+  "column": "Done",
+  "points": 2,
+  "body": "**As a** platform owner\n**I want** patients and doctors to see different things\n**So that** clinicians only access what is shared with them\n\n**Acceptance criteria**\n- [x] Doctor endpoints return 403 to patients\n- [x] Doctors are read-only on patient data",
+  "tags": [
+   "auth",
+   "security"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Doctor verification against the medical council register",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** platform owner\n**I want** doctor accounts to be verified\n**So that** patients can trust the 'verified' badge\n\n**Acceptance criteria**\n- [ ] Registration number checked against a council register or a manual review queue\n- [ ] Unverified doctors are labelled\n- [ ] Admin screen to approve or reject",
+  "tags": [
+   "trust"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Two-factor authentication",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user\n**I want** an extra sign-in step\n**So that** a stolen password is not enough\n\n**Acceptance criteria**\n- [ ] TOTP app support\n- [ ] Recovery codes\n- [ ] Optional for patients, required for doctors",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Password reset and email verification",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** user\n**I want** to reset a forgotten password\n**So that** I am never locked out\n\n**Acceptance criteria**\n- [ ] Time-limited single-use link\n- [ ] Email verified before sharing is allowed",
+  "tags": [
+   "auth"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Family accounts: several people manage one profile",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** patient's daughter\n**I want** to manage my mother's profile together with my sibling\n**So that** care is coordinated\n\n**Acceptance criteria**\n- [ ] Invite by email with a role (view / edit)\n- [ ] Revoke access\n- [ ] Audit trail shows who did what",
+  "tags": [
+   "family"
+  ]
+ },
+ {
+  "epic": "1. Accounts & access",
+  "title": "Set Google and Facebook OAuth credentials and test sign-in end to end",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** product owner\n**I want** real OAuth client keys configured\n**So that** social sign-in actually works\n\n**Acceptance criteria**\n- [ ] Create Google and Facebook developer apps\n- [ ] Set GOOGLE_CLIENT_ID/SECRET and FACEBOOK_CLIENT_ID/SECRET\n- [ ] Sign in with each and confirm account creation",
+  "tags": [
+   "auth",
+   "needs-keys"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Upload many files at once",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** to select several PDFs and photos in one go\n**So that** I do not upload one by one\n\n**Acceptance criteria**\n- [x] Mixed PDFs and images accepted\n- [x] Unsupported types and files over 20 MB rejected with a clear message\n- [x] All files sent in one AI request",
+  "tags": [
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Read date and values from the documents themselves",
+  "column": "Done",
+  "points": 8,
+  "body": "**As a** user\n**I want** the AI to take dates, results, medicines and findings from each document\n**So that** I do not type data\n\n**Acceptance criteria**\n- [x] Indian DD/MM/YYYY dates parsed\n- [x] Pages of one report grouped into one record\n- [x] Numbers copied exactly; unclear items flagged",
+  "tags": [
+   "ai",
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Ask for any missing date before saving",
+  "column": "Done",
+  "points": 2,
+  "body": "**As a** user\n**I want** to be asked when a document shows no date\n**So that** every record sits correctly in the timeline\n\n**Acceptance criteria**\n- [x] Missing date highlighted in the review step\n- [x] Save blocked until a valid YYYY-MM-DD or YYYY-MM is entered",
+  "tags": [
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Review and correct before saving",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** to check and edit what the AI read\n**So that** mistakes do not enter the record\n\n**Acceptance criteria**\n- [x] Editable date, type, title, doctor\n- [x] Editable lab values with units and ranges\n- [x] Untick records not wanted",
+  "tags": [
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Create patient profile from the first upload",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** new user\n**I want** to upload a first set of documents and get a profile\n**So that** setup takes minutes\n\n**Acceptance criteria**\n- [x] Name, age, sex, date of birth read from the documents\n- [x] Blanks filled, user-entered values never overwritten\n- [x] City asked for nearby services",
+  "tags": [
+   "upload",
+   "onboarding"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Whole report updates after every upload",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** timeline, charts, summary, problems, tests and care team to update automatically\n**So that** the report is always current\n\n**Acceptance criteria**\n- [x] New record placed in date order\n- [x] Trend charts gain new points\n- [x] Status panel, problem list, tests table and care team updated\n- [x] Verified for the static site and the portal",
+  "tags": [
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Encrypted GitHub sync for the static site",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** uploads to be saved to GitHub as well as the browser\n**So that** they appear on all my devices\n\n**Acceptance criteria**\n- [x] Records and scans committed AES-GCM encrypted\n- [x] Pulled on sign-in on another device\n- [x] Removal deletes the committed copy",
+  "tags": [
+   "sync",
+   "security"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "OCR and image clean-up (crop, straighten, de-shadow)",
+  "column": "Done",
+  "points": 8,
+  "body": "**As a** user\n**I want** photographed documents to look like clean scans\n**So that** they are readable and printable\n\n**Acceptance criteria**\n- [x] Page detected and perspective corrected\n- [x] Shadows removed, contrast raised\n- [x] Original photo kept\n- [x] OCR text stored beside each image",
+  "tags": [
+   "images"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Handwriting accuracy improvements",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** handwritten prescriptions to be read better\n**So that** fewer corrections are needed\n\n**Acceptance criteria**\n- [ ] Crop to the prescription table\n- [ ] Compare models and keep the best\n- [ ] Measure accuracy on a labelled sample",
+  "tags": [
+   "ai"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Duplicate detection when re-uploading a document",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** user\n**I want** to be warned about duplicates\n**So that** my timeline is not cluttered\n\n**Acceptance criteria**\n- [ ] Same date + title + values flagged\n- [ ] Offer to skip or merge",
+  "tags": [
+   "upload"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Import from email, WhatsApp share and lab-portal links",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** to forward a report instead of downloading it\n**So that** uploading is effortless\n\n**Acceptance criteria**\n- [ ] Share-to-app on mobile\n- [ ] Dedicated inbox address",
+  "tags": [
+   "upload",
+   "mobile"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Background processing queue for large PDFs",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user\n**I want** large uploads to process in the background\n**So that** the page does not hang\n\n**Acceptance criteria**\n- [ ] Job status endpoint\n- [ ] Notification when ready",
+  "tags": [
+   "scale"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Clean images before AI analysis (crop, straighten, de-shadow, brighten)",
+  "column": "Done",
+  "points": 8,
+  "body": "**As a** user\n**I want** every uploaded photo to be cleaned like a real scan before the AI reads it\n**So that** the AI reads a clear page and I get a clean copy\n\n**Acceptance criteria**\n- [x] Browser version for the static site and OpenCV version for the portal\n- [x] AI receives only the cleaned image\n- [x] Undecodable images fall back to the plain photo and are reported\n- [x] Measured: shadow variation 26% to 5% on the discharge page",
+  "tags": [
+   "images",
+   "ai"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Show the cleaned copy in every view, export and sync",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** the cleaned scan, not the raw photo, in timeline, PDF export and GitHub sync\n**So that** everything looks consistent and printable\n\n**Acceptance criteria**\n- [x] Cleaned copy stored and served (portal test checks it is byte-identical to what the AI saw)\n- [x] Original photo kept separately",
+  "tags": [
+   "images"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Visually review cleaned scans and tune the cleaner",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** maintainer\n**I want** a person to look at cleaned outputs on a sample of real photos\n**So that** numeric metrics are not enough\n\n**Acceptance criteria**\n- [ ] Review X-ray report and echo letterhead where the page edge is unclear\n- [ ] Fix thin dark edges (ultrasound and X-ray report about 11% dark edge)\n- [ ] Add a regression image set",
+  "tags": [
+   "images",
+   "quality"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Clean pages of uploaded PDFs (scanned PDFs)",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user\n**I want** scanned PDFs to get the same clean-up as photos\n**So that** all documents look consistent\n\n**Acceptance criteria**\n- [ ] Render each page, clean it, keep the text layer where present",
+  "tags": [
+   "images"
+  ]
+ },
+ {
+  "epic": "2. Upload & AI extraction",
+  "title": "Let the user adjust the crop manually when auto-detect is wrong",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user\n**I want** to drag the page corners\n**So that** a bad auto-crop is easy to fix\n\n**Acceptance criteria**\n- [ ] Corner handles on the review step\n- [ ] Re-run clean-up with the new corners",
+  "tags": [
+   "images",
+   "upload"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Chronological timeline of all records",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** every record in date order\n**So that** I see the full history\n\n**Acceptance criteria**\n- [x] Newest first\n- [x] Filter by type\n- [x] Original scans one click away",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Trend charts with normal ranges",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** each test plotted over time with the normal range shaded\n**So that** I see what is improving or worsening\n\n**Acceptance criteria**\n- [x] Time-proportional axis\n- [x] Green/red dots for in/out of range\n- [x] Percent change coloured by direction\n- [x] Never stretched on any screen size",
+  "tags": [
+   "views",
+   "charts"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Latest results with range bars",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** the latest value drawn on its range\n**So that** abnormal results stand out\n\n**Acceptance criteria**\n- [x] Abnormal-first ordering\n- [x] Trend verdict per test",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Health-area profiles (diabetes, heart, thyroid, kidney, liver, lung, blood, vitamins, inflammation)",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** a focused view for each condition\n**So that** I see everything about one problem together\n\n**Acceptance criteria**\n- [x] Tests, medicines and records per area\n- [x] Abnormal count on each tile\n- [x] Only areas with data are shown",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Vitals chart (BP, pulse, SpO2)",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** vitals over time\n**So that** I see the clinical picture\n\n**Acceptance criteria**\n- [x] Read from consultation notes\n- [x] SpO2 95% reference line",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Medicine history matrix across visits",
+  "column": "Ready",
+  "points": 5,
+  "body": "**As a** user\n**I want** which medicine was prescribed at which visit\n**So that** I see what changed\n\n**Acceptance criteria**\n- [ ] Built automatically from uploaded prescriptions\n- [ ] Stopped medicines highlighted",
+  "tags": [
+   "views",
+   "meds"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Current medicine list and daily schedule",
+  "column": "Ready",
+  "points": 5,
+  "body": "**As a** user\n**I want** an up-to-date medicine list and schedule\n**So that** I take the right dose at the right time\n\n**Acceptance criteria**\n- [ ] Latest prescription wins\n- [ ] Replaced drugs shown as stopped\n- [ ] Printable in English and Hindi",
+  "tags": [
+   "meds"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Reminders for medicines and follow-up tests",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** reminders by notification or WhatsApp\n**So that** I never miss a dose or a test\n\n**Acceptance criteria**\n- [ ] Per-medicine times\n- [ ] Snooze and mark taken\n- [ ] Follow-up due dates from reports",
+  "tags": [
+   "engagement"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Search across all records and OCR text",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user\n**I want** to search 'echo' or 'creatinine'\n**So that** I find things fast\n\n**Acceptance criteria**\n- [ ] Full-text search\n- [ ] Results link to the scan",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Compare two dates side by side",
+  "column": "Backlog",
+  "points": 3,
+  "body": "**As a** user\n**I want** to compare results between two visits\n**So that** I see change at a glance\n\n**Acceptance criteria**\n- [ ] Pick any two dates\n- [ ] Differences highlighted",
+  "tags": [
+   "views"
+  ]
+ },
+ {
+  "epic": "3. Records & views",
+  "title": "Symptom and home-reading diary (BP, sugar, weight)",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** to log daily readings\n**So that** my doctor sees what happens between visits\n\n**Acceptance criteria**\n- [ ] Manual entry and device import\n- [ ] Charts alongside lab trends",
+  "tags": [
+   "engagement"
+  ]
+ },
+ {
+  "epic": "4. Exports",
+  "title": "Print-ready summary and PDF export",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** a PDF of the complete record\n**So that** I can take it to any doctor\n\n**Acceptance criteria**\n- [x] Every scan on its own full A4 page\n- [x] Hindi text renders\n- [x] Charts and tables keep proportions",
+  "tags": [
+   "export"
+  ]
+ },
+ {
+  "epic": "4. Exports",
+  "title": "Export one health area (diabetes, heart, ...)",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** a PDF, CSV or JSON for only one area\n**So that** I send the specialist just what they need\n\n**Acceptance criteria**\n- [x] HTML print page, CSV and JSON per area\n- [x] Only that area's tests and records",
+  "tags": [
+   "export"
+  ]
+ },
+ {
+  "epic": "4. Exports",
+  "title": "Bilingual (English / Hindi) schedule export",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** family caregiver\n**I want** the medicine schedule in Hindi and English\n**So that** elderly patients can follow it\n\n**Acceptance criteria**\n- [x] Both languages side by side\n- [x] Safety reminders included",
+  "tags": [
+   "export",
+   "i18n"
+  ]
+ },
+ {
+  "epic": "4. Exports",
+  "title": "FHIR / ABDM (ABHA) export and import",
+  "column": "Backlog",
+  "points": 13,
+  "body": "**As a** user\n**I want** to exchange records in the national standard\n**So that** any hospital can read my records\n\n**Acceptance criteria**\n- [ ] FHIR R4 bundle export\n- [ ] ABHA linking\n- [ ] Import from ABDM",
+  "tags": [
+   "interop"
+  ]
+ },
+ {
+  "epic": "4. Exports",
+  "title": "Shareable expiring link for a single document",
+  "column": "Backlog",
+  "points": 3,
+  "body": "**As a** user\n**I want** to send one report via a link that expires\n**So that** I share without creating accounts\n\n**Acceptance criteria**\n- [ ] Link expires in 24h to 30d\n- [ ] Access logged",
+  "tags": [
+   "export",
+   "privacy"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Rule-based alerts (transparent)",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** user\n**I want** plain alerts such as 'severely reduced pumping function'\n**So that** I know what needs attention\n\n**Acceptance criteria**\n- [x] Each alert states its numbers\n- [x] Ordered by urgency",
+  "tags": [
+   "ai",
+   "safety"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "AI summary, prognosis and predicted risks",
+  "column": "Done",
+  "points": 8,
+  "body": "**As a** user\n**I want** an AI-written summary, outlook and risks\n**So that** I understand the situation\n\n**Acceptance criteria**\n- [x] Uses only the supplied data\n- [x] States confidence and uncertainty\n- [x] Always labelled AI-generated, not medical advice",
+  "tags": [
+   "ai"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "AI-suggested tests and specialists",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** suggested tests and which specialist to see\n**So that** I know the next steps\n\n**Acceptance criteria**\n- [x] Each with a reason and urgency\n- [x] Never advises changing a prescription",
+  "tags": [
+   "ai"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Nearby labs and hospitals",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** user\n**I want** labs and hospitals near me\n**So that** I can book a test quickly\n\n**Acceptance criteria**\n- [x] OpenStreetMap data, distance, address, phone, map link\n- [x] Results cached; several map mirrors tried",
+  "tags": [
+   "location"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Auto-pick and rank nearby doctors by suitability",
+  "column": "Ready",
+  "points": 13,
+  "body": "**As a** user\n**I want** the best nearby doctors for my conditions\n**So that** I do not have to search\n\n**Acceptance criteria**\n- [ ] Match specialty to the issues found\n- [ ] Rank by distance, verified status, ratings, fees\n- [ ] Show availability",
+  "tags": [
+   "ai",
+   "location"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Book lab tests and appointments in-app",
+  "column": "Backlog",
+  "points": 13,
+  "body": "**As a** user\n**I want** to book a test or a consultation\n**So that** everything happens in one place\n\n**Acceptance criteria**\n- [ ] Partner lab and clinic APIs\n- [ ] Payment\n- [ ] Reminders",
+  "tags": [
+   "booking"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Teleconsultation",
+  "column": "Backlog",
+  "points": 13,
+  "body": "**As a** user\n**I want** to video-call a doctor with my records open\n**So that** I get advice without travelling\n\n**Acceptance criteria**\n- [ ] Secure video\n- [ ] Doctor sees the shared summary\n- [ ] Prescription issued back into the record",
+  "tags": [
+   "booking"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Drug-interaction and QT-risk checker",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** warnings for risky drug combinations\n**So that** I avoid harm\n\n**Acceptance criteria**\n- [ ] Use a licensed drug database\n- [ ] Flag e.g. a QT-prolonging antibiotic in a patient with severely reduced ejection fraction\n- [ ] Clinician-reviewed rules",
+  "tags": [
+   "safety"
+  ]
+ },
+ {
+  "epic": "5. AI analysis & guidance",
+  "title": "Evaluate AI accuracy on a labelled test set",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** maintainer\n**I want** a benchmark of extraction accuracy\n**So that** we know how often the AI is wrong\n\n**Acceptance criteria**\n- [ ] 50+ real documents labelled\n- [ ] Per-field accuracy report\n- [ ] Regression run on each release",
+  "tags": [
+   "quality",
+   "ai"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Patient sharing with consent",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** patient\n**I want** to share my profile with a chosen doctor and remove them anytime\n**So that** I stay in control\n\n**Acceptance criteria**\n- [x] Search doctors by name or specialty\n- [x] Revoke access instantly\n- [x] Access logged",
+  "tags": [
+   "doctor",
+   "privacy"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Doctor search of their patients by name",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** doctor\n**I want** to search my patients\n**So that** I find a record in seconds\n\n**Acceptance criteria**\n- [x] Only shared patients appear\n- [x] Urgent patients first",
+  "tags": [
+   "doctor"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Clinician summary view",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** doctor\n**I want** alerts, abnormal results, medicines and recent encounters on one screen\n**So that** I prepare for a consult in a minute\n\n**Acceptance criteria**\n- [x] Alerts first\n- [x] Abnormal results with trends\n- [x] Medicine list with last-prescribed date",
+  "tags": [
+   "doctor"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Doctor notes and prescriptions written into the record",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** doctor\n**I want** to add my notes and e-prescription\n**So that** the patient's record stays complete\n\n**Acceptance criteria**\n- [ ] Signed entries\n- [ ] Patient notified",
+  "tags": [
+   "doctor"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Care-team messaging and referrals",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** doctor\n**I want** to refer a patient to a colleague with the record attached\n**So that** continuity of care\n\n**Acceptance criteria**\n- [ ] Referral with consent\n- [ ] Secure messages",
+  "tags": [
+   "doctor"
+  ]
+ },
+ {
+  "epic": "6. Doctor portal",
+  "title": "Population dashboard for a clinic",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** doctor\n**I want** an overview of all my patients' risks\n**So that** I act on the sickest first\n\n**Acceptance criteria**\n- [ ] Sort by alerts\n- [ ] Overdue follow-ups",
+  "tags": [
+   "doctor"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Audit log of every access",
+  "column": "Done",
+  "points": 2,
+  "body": "**As a** patient\n**I want** a record of who viewed or changed my data\n**So that** I can trust the system\n\n**Acceptance criteria**\n- [x] Doctor views, shares, imports and deletes logged\n- [x] Visible to the patient",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Encrypted static site with login gate",
+  "column": "Done",
+  "points": 5,
+  "body": "**As a** family\n**I want** the GitHub Pages site to be unreadable without the password\n**So that** public hosting is safe\n\n**Acceptance criteria**\n- [x] AES-256-GCM, key from PBKDF2-SHA256 (1,000,000 rounds)\n- [x] No names or values in published files\n- [x] Wrong password reveals nothing",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Encryption at rest for portal files and database",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** my files and data encrypted on the server\n**So that** a stolen disk reveals nothing\n\n**Acceptance criteria**\n- [ ] Per-user keys\n- [ ] Key rotation",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Consent management and data export / delete (DPDP / GDPR)",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** to download or delete all my data\n**So that** I control my data\n\n**Acceptance criteria**\n- [ ] One-click export\n- [ ] Verified deletion including backups\n- [ ] Consent records",
+  "tags": [
+   "compliance"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Security review and penetration test",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** maintainer\n**I want** an independent security test before real users\n**So that** known weaknesses are fixed\n\n**Acceptance criteria**\n- [ ] OWASP Top 10 checklist\n- [ ] Rate limiting and lock-out\n- [ ] Dependency scanning",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Regulatory assessment (clinical decision support)",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** maintainer\n**I want** to confirm whether AI insights count as a medical device\n**So that** we operate legally\n\n**Acceptance criteria**\n- [ ] Legal review for India / EU / US\n- [ ] Required disclaimers and human review",
+  "tags": [
+   "compliance"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Remove the old plain-text repository history",
+  "column": "Ready",
+  "points": 1,
+  "body": "**As a** family\n**I want** the earlier plain-text records repository deleted\n**So that** no plain-text records remain on GitHub\n\n**Acceptance criteria**\n- [ ] Delete it in GitHub settings (the API token lacks delete rights)\n- [ ] Confirm it returns 404",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "7. Privacy, security & compliance",
+  "title": "Longer passphrase for the encrypted static site",
+  "column": "Ready",
+  "points": 1,
+  "body": "**As a** family\n**I want** a strong passphrase instead of an 8-digit date\n**So that** offline password guessing is infeasible\n\n**Acceptance criteria**\n- [ ] Rebuild with the new passphrase\n- [ ] Share it safely",
+  "tags": [
+   "security"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Automated API tests",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** maintainer\n**I want** tests for auth, import, access control and views\n**So that** changes do not break privacy rules\n\n**Acceptance criteria**\n- [x] Ownership, sharing and revocation tested\n- [x] Import date rules tested\n- [x] 4 tests passing",
+  "tags": [
+   "quality"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "End-to-end browser tests",
+  "column": "Done",
+  "points": 3,
+  "body": "**As a** maintainer\n**I want** scripted browser tests of sign-up, upload, review, views and doctor portal\n**So that** UI regressions are caught\n\n**Acceptance criteria**\n- [x] Onboarding with blank date blocked\n- [x] All views render with 0% chart distortion\n- [x] Doctor sees only shared patients",
+  "tags": [
+   "quality"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Shared project board and backlog on GitHub",
+  "column": "Done",
+  "points": 2,
+  "body": "**As a** team\n**I want** one shared board and issue backlog online\n**So that** the whole team can plan and track work together\n\n**Acceptance criteria**\n- [x] Epics as labels, stories as issues with acceptance criteria\n- [x] Board columns: Backlog, Ready, In progress, Review / test, Done",
+  "tags": [
+   "process"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "CI pipeline (tests, lint, build)",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** maintainer\n**I want** tests to run on every change\n**So that** main is always releasable\n\n**Acceptance criteria**\n- [ ] GitHub Actions\n- [ ] Fails on test or lint errors",
+  "tags": [
+   "devops"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Docker image and one-command deployment",
+  "column": "Ready",
+  "points": 3,
+  "body": "**As a** maintainer\n**I want** to run the portal with a single command\n**So that** self-hosting is easy\n\n**Acceptance criteria**\n- [ ] Dockerfile + compose\n- [ ] Postgres option\n- [ ] HTTPS reverse proxy",
+  "tags": [
+   "devops"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Migrate SQLite to PostgreSQL with migrations",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** maintainer\n**I want** a production database\n**So that** the app scales and upgrades safely\n\n**Acceptance criteria**\n- [ ] Alembic migrations\n- [ ] Backups",
+  "tags": [
+   "devops"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Mobile app (installable PWA, then native)",
+  "column": "Backlog",
+  "points": 13,
+  "body": "**As a** user\n**I want** to use CareVault on my phone and scan with the camera\n**So that** records are always with me\n\n**Acceptance criteria**\n- [ ] Installable PWA\n- [ ] Camera capture with page detection\n- [ ] Offline read access",
+  "tags": [
+   "mobile"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Multi-language interface (Hindi first)",
+  "column": "Backlog",
+  "points": 8,
+  "body": "**As a** user\n**I want** the whole app in Hindi and other Indian languages\n**So that** my parents can use it\n\n**Acceptance criteria**\n- [ ] Translated UI and AI summaries\n- [ ] Right fonts in print",
+  "tags": [
+   "i18n"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Accessibility (WCAG 2.2 AA)",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** user with low vision\n**I want** large text and screen-reader support\n**So that** I can use the app independently\n\n**Acceptance criteria**\n- [ ] Keyboard navigation\n- [ ] Contrast checked\n- [ ] Charts have text alternatives",
+  "tags": [
+   "quality"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Wearable and device integrations (Google Fit, glucometers)",
+  "column": "Backlog",
+  "points": 13,
+  "body": "**As a** user\n**I want** readings imported automatically\n**So that** no manual entry\n\n**Acceptance criteria**\n- [ ] Google Health Connect\n- [ ] Bluetooth glucometer / BP cuff",
+  "tags": [
+   "integrations"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Pilot with 5 real families and a clinic",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** product owner\n**I want** feedback from real users\n**So that** we build what matters\n\n**Acceptance criteria**\n- [ ] Consent obtained\n- [ ] Feedback sessions and a prioritised list",
+  "tags": [
+   "product"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Host the portal publicly (HTTPS, domain, process manager)",
+  "column": "Backlog",
+  "points": 5,
+  "body": "**As a** product owner\n**I want** the portal reachable online\n**So that** family and doctors can use it from anywhere\n\n**Acceptance criteria**\n- [ ] Container image\n- [ ] TLS\n- [ ] Backups\n- [ ] Secrets from environment",
+  "tags": [
+   "devops"
+  ]
+ },
+ {
+  "epic": "8. Platform & delivery",
+  "title": "Link board stories to commits and releases",
+  "column": "Backlog",
+  "points": 2,
+  "body": "**As a** maintainer\n**I want** each story to reference its commit\n**So that** progress is traceable\n\n**Acceptance criteria**\n- [ ] Story IDs in commit messages\n- [ ] Release notes from Done stories",
+  "tags": [
+   "process"
+  ]
+ }
+]

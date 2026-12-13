@@ -1,0 +1,40 @@
+from stories import B, D, R, s
+
+EPIC_B = {
+    "3. Records & views": [
+        s("Chronological timeline of all records", D, 3, "user", "every record in date order", "I see the full history", ["Newest first", "Filter by type", "Original scans one click away"], ["views"]),
+        s("Trend charts with normal ranges", D, 5, "user", "each test plotted over time with the normal range shaded", "I see what is improving or worsening",
+          ["Time-proportional axis", "Green/red dots for in/out of range", "Percent change coloured by direction", "Never stretched on any screen size"], ["views", "charts"]),
+        s("Latest results with range bars", D, 3, "user", "the latest value drawn on its range", "abnormal results stand out", ["Abnormal-first ordering", "Trend verdict per test"], ["views"]),
+        s("Health-area profiles (diabetes, heart, thyroid, kidney, liver, lung, blood, vitamins, inflammation)", D, 5, "user", "a focused view for each condition", "I see everything about one problem together",
+          ["Tests, medicines and records per area", "Abnormal count on each tile", "Only areas with data are shown"], ["views"]),
+        s("Vitals chart (BP, pulse, SpO2)", D, 3, "user", "vitals over time", "I see the clinical picture", ["Read from consultation notes", "SpO2 95% reference line"], ["views"]),
+        s("Medicine history matrix across visits", R, 5, "user", "which medicine was prescribed at which visit", "I see what changed", ["Built automatically from uploaded prescriptions", "Stopped medicines highlighted"], ["views", "meds"]),
+        s("Current medicine list and daily schedule", R, 5, "user", "an up-to-date medicine list and schedule", "I take the right dose at the right time",
+          ["Latest prescription wins", "Replaced drugs shown as stopped", "Printable in English and Hindi"], ["meds"]),
+        s("Reminders for medicines and follow-up tests", B, 8, "user", "reminders by notification or WhatsApp", "I never miss a dose or a test", ["Per-medicine times", "Snooze and mark taken", "Follow-up due dates from reports"], ["engagement"]),
+        s("Search across all records and OCR text", B, 5, "user", "to search 'echo' or 'creatinine'", "I find things fast", ["Full-text search", "Results link to the scan"], ["views"]),
+        s("Compare two dates side by side", B, 3, "user", "to compare results between two visits", "I see change at a glance", ["Pick any two dates", "Differences highlighted"], ["views"]),
+        s("Symptom and home-reading diary (BP, sugar, weight)", B, 8, "user", "to log daily readings", "my doctor sees what happens between visits", ["Manual entry and device import", "Charts alongside lab trends"], ["engagement"]),
+    ],
+    "4. Exports": [
+        s("Print-ready summary and PDF export", D, 5, "user", "a PDF of the complete record", "I can take it to any doctor", ["Every scan on its own full A4 page", "Hindi text renders", "Charts and tables keep proportions"], ["export"]),
+        s("Export one health area (diabetes, heart, ...)", D, 3, "user", "a PDF, CSV or JSON for only one area", "I send the specialist just what they need", ["HTML print page, CSV and JSON per area", "Only that area's tests and records"], ["export"]),
+        s("Bilingual (English / Hindi) schedule export", D, 3, "family caregiver", "the medicine schedule in Hindi and English", "elderly patients can follow it", ["Both languages side by side", "Safety reminders included"], ["export", "i18n"]),
+        s("FHIR / ABDM (ABHA) export and import", B, 13, "user", "to exchange records in the national standard", "any hospital can read my records", ["FHIR R4 bundle export", "ABHA linking", "Import from ABDM"], ["interop"]),
+        s("Shareable expiring link for a single document", B, 3, "user", "to send one report via a link that expires", "I share without creating accounts", ["Link expires in 24h to 30d", "Access logged"], ["export", "privacy"]),
+    ],
+    "5. AI analysis & guidance": [
+        s("Rule-based alerts (transparent)", D, 3, "user", "plain alerts such as 'severely reduced pumping function'", "I know what needs attention", ["Each alert states its numbers", "Ordered by urgency"], ["ai", "safety"]),
+        s("AI summary, prognosis and predicted risks", D, 8, "user", "an AI-written summary, outlook and risks", "I understand the situation",
+          ["Uses only the supplied data", "States confidence and uncertainty", "Always labelled AI-generated, not medical advice"], ["ai"]),
+        s("AI-suggested tests and specialists", D, 5, "user", "suggested tests and which specialist to see", "I know the next steps", ["Each with a reason and urgency", "Never advises changing a prescription"], ["ai"]),
+        s("Nearby labs and hospitals", D, 5, "user", "labs and hospitals near me", "I can book a test quickly", ["OpenStreetMap data, distance, address, phone, map link", "Results cached; several map mirrors tried"], ["location"]),
+        s("Auto-pick and rank nearby doctors by suitability", R, 13, "user", "the best nearby doctors for my conditions", "I do not have to search",
+          ["Match specialty to the issues found", "Rank by distance, verified status, ratings, fees", "Show availability"], ["ai", "location"]),
+        s("Book lab tests and appointments in-app", B, 13, "user", "to book a test or a consultation", "everything happens in one place", ["Partner lab and clinic APIs", "Payment", "Reminders"], ["booking"]),
+        s("Teleconsultation", B, 13, "user", "to video-call a doctor with my records open", "I get advice without travelling", ["Secure video", "Doctor sees the shared summary", "Prescription issued back into the record"], ["booking"]),
+        s("Drug-interaction and QT-risk checker", B, 8, "user", "warnings for risky drug combinations", "I avoid harm", ["Use a licensed drug database", "Flag e.g. a QT-prolonging antibiotic in a patient with severely reduced ejection fraction", "Clinician-reviewed rules"], ["safety"]),
+        s("Evaluate AI accuracy on a labelled test set", B, 8, "maintainer", "a benchmark of extraction accuracy", "we know how often the AI is wrong", ["50+ real documents labelled", "Per-field accuracy report", "Regression run on each release"], ["quality", "ai"]),
+    ],
+}
