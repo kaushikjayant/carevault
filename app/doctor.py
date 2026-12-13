@@ -18,9 +18,11 @@ def find_doctors(q: str = "", user=Depends(require_user)):
 @router.post("/patients/{pid}/share/{doctor_id}")
 def share(pid: int, doctor_id: int, user=Depends(require_user)):
     patient_for(user, pid, write=True)
-    d = db.one("SELECT id FROM users WHERE id=? AND role='doctor'", (doctor_id,))
+    d = db.one("SELECT id, verified FROM users WHERE id=? AND role='doctor'", (doctor_id,))
     if not d:
         raise HTTPException(404, "Doctor not found")
+    if not d["verified"]:
+        raise HTTPException(409, "This doctor has not been verified yet, so records cannot be shared with them.")
     db.q("INSERT OR IGNORE INTO shares(patient_id,doctor_id,created) VALUES(?,?,strftime('%s','now'))", (pid, doctor_id))
     db.audit(user["id"], pid, "share", str(doctor_id))
     return {"ok": True}

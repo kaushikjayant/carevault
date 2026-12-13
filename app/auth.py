@@ -33,7 +33,7 @@ def check_pw(pw, stored):
 
 
 def public(u):
-    return {k: u[k] for k in ("id", "email", "name", "provider", "role", "specialty", "verified")} if u else None
+    return ({k: u.get(k) for k in ("id", "email", "phone", "name", "provider", "role", "specialty", "verified")} | {"admin": is_admin(u), "license_set": bool((u.get("license") or "").strip())}) if u else None
 
 
 def set_session(resp: Response, uid: int):
@@ -54,6 +54,18 @@ def current_user(request: Request):
 def require_user(user=Depends(current_user)):
     if not user:
         raise HTTPException(401, "Sign in required")
+    return user
+
+
+def is_admin(u):
+    """Admins are listed (emails or +E.164 phones, comma-separated) in CAREVAULT_ADMINS. Nothing else grants admin."""
+    allow = {x.strip().lower() for x in os.environ.get("CAREVAULT_ADMINS", "").split(",") if x.strip()}
+    return bool(u) and ((u.get("email") or "").lower() in allow or (u.get("phone") or "") in allow)
+
+
+def require_admin(user=Depends(require_user)):
+    if not is_admin(user):
+        raise HTTPException(403, "Administrator access required")
     return user
 
 

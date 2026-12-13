@@ -7,11 +7,11 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import auth, db, doctor, exports, importer, oauth, patients, views
+from app import account, admin, auth, db, doctor, exports, importer, oauth, patients, phone_auth, views
 
 app = FastAPI(title="CareVault", version="0.1.0", description="Open-source family health-records portal")
 app.add_middleware(SessionMiddleware, secret_key=auth.SECRET, same_site="lax")
-for r in (auth.router, oauth.router, patients.router, importer.router, views.router, doctor.router, exports.router):
+for r in (auth.router, account.router, admin.router, phone_auth.router, oauth.router, patients.router, importer.router, views.router, doctor.router, exports.router):
     app.include_router(r)
 
 

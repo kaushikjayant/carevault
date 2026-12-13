@@ -1,7 +1,7 @@
 import io
 from fastapi.testclient import TestClient
 
-from app import ai
+from app import ai, db
 from app.main import app
 
 FAKE = {"patient": {"name": "Test Patient", "age": 69, "sex": "F", "dob": None},
@@ -74,6 +74,8 @@ def test_doctor_access_and_privacy(monkeypatch):
     assert dc.get(f"/api/patients/{pid}/records").status_code == 403                 # doctor without share: no
     assert dc.get("/api/doctor/patients").json() == []
     assert pa.get("/api/doctor/patients").status_code == 403                         # patients cannot use doctor portal
+    assert pa.post(f"/api/patients/{pid}/share/{doc['id']}").status_code == 409          # unverified doctors cannot receive records
+    db.q("UPDATE users SET verified=1 WHERE id=?", (doc["id"],))                           # (admin approval is covered in test_admin.py)
     assert pa.post(f"/api/patients/{pid}/share/{doc['id']}").status_code == 200
     assert dc.get(f"/api/patients/{pid}/records").status_code == 200
     s = dc.get("/api/doctor/patients?q=zed").json(); assert len(s) == 1 and s[0]["name"] == "Zed Patient" and s[0]["alerts"] >= 1

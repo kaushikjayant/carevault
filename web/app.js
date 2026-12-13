@@ -2,31 +2,20 @@
 const root = () => $('#root');
 const NAV = [['overview', 'Overview', '&#9673;'], ['trends', 'Trends', '&#8767;'], ['results', 'Results', '&#9776;'], ['timeline', 'Timeline', '&#9202;'], ['profile/diabetes', 'Profiles', '&#10084;'], ['insights', 'AI analysis', '&#10024;'], ['upload', 'Add records', '&#10133;'], ['export', 'Export', '&#11015;'], ['share', 'Share', '&#128101;']];
 
-function authScreen(mode = 'login') {
-  const prov = S.providers;
-  root().innerHTML = `<div class="gate"><form id="af" class="authcard"><div class="logo">&#10084;</div><h1>CareVault</h1><p class="small">Your family's health records, organised.</p>
-  <div class="sso"><a class="btn sso-g ${prov.google ? '' : 'off'}" href="${prov.google ? '/api/auth/login/google' : '#'}" title="${prov.google ? '' : 'Not configured on this server'}">Continue with Google</a><a class="btn sso-f ${prov.facebook ? '' : 'off'}" href="${prov.facebook ? '/api/auth/login/facebook' : '#'}">Continue with Facebook</a></div><div class="or"><span>or use email</span></div>
-  ${mode === 'register' ? `<label>Your name<input name="name" required></label><label>I am a<select name="role"><option value="patient">Patient / family member</option><option value="doctor">Doctor</option></select></label><div id="docf" hidden><label>Medical registration no.<input name="license"></label><label>Specialty<input name="specialty"></label></div>` : ''}
-  <label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" minlength="8" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" required></label>
-  <button class="btn primary" type="submit">${mode === 'login' ? 'Sign in' : 'Create account'}</button><p class="err" id="aerr"></p>
-  <p class="small">${mode === 'login' ? 'New here? <a href="#" id="sw">Create an account</a>' : 'Have an account? <a href="#" id="sw">Sign in</a>'}</p></form></div>`;
-  $('#sw').onclick = e => { e.preventDefault(); authScreen(mode === 'login' ? 'register' : 'login'); };
-  const role = $('select[name=role]'); if (role) role.onchange = () => $('#docf').hidden = role.value !== 'doctor';
-  $('#af').onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); try { S.user = await API.post('/api/auth/' + (mode === 'login' ? 'login' : 'register'), f); await start(); } catch (x) { $('#aerr').textContent = x.message; } };
-}
-
 async function start() {
   S.user = S.user || await API.get('/api/auth/me').catch(() => null);
   if (!S.user) return authScreen();
+  if (S.user.role === 'doctor' && (location.hash === '#account' || !S.user.license_set)) return accountScreen();      // doctors must give a registration number first
   S.patients = await API.get('/api/patients');
   if (S.user.role === 'doctor') return doctorScreen();
+  if (location.hash === '#account') return accountScreen();
   if (!S.patients.length) return onboarding();
   S.pid = S.pid && S.patients.some(p => p.id === S.pid) ? S.pid : S.patients[0].id;
   return appScreen();
 }
 
-function topbar() { return `<header class="top"><b>&#10084; CareVault</b><span class="grow"></span>${S.user.role === 'patient' && S.patients.length ? `<select id="psel">${S.patients.map(p => `<option value="${p.id}" ${p.id === S.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="new">+ New patient...</option></select>` : ''}<span class="who">${esc(S.user.name || S.user.email)} <small>${S.user.role}</small></span><button class="mini" id="lo">Sign out</button></header>`; }
-function wireTop() { $('#lo').onclick = async () => { await API.post('/api/auth/logout'); S.user = null; S.pid = null; authScreen(); }; const ps = $('#psel'); if (ps) ps.onchange = () => { if (ps.value === 'new') { location.hash = 'upload'; S.pid = null; return onboarding(); } S.pid = +ps.value; appScreen(); }; }
+function topbar() { return `<header class="top"><b>&#10084; CareVault</b><span class="grow"></span>${S.user.role === 'patient' && S.patients.length ? `<select id="psel">${S.patients.map(p => `<option value="${p.id}" ${p.id === S.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="new">+ New patient...</option></select>` : ''}<a class="who" href="#account" id="acct">${esc(S.user.name || S.user.email || S.user.phone)} <small>${S.user.role}</small></a><button class="mini" id="lo">Sign out</button></header>`; }
+function wireTop() { const ac = $('#acct'); if (ac) ac.onclick = e => { e.preventDefault(); accountScreen(); }; $('#lo').onclick = async () => { await API.post('/api/auth/logout'); S.user = null; S.pid = null; AUTH.phone = null; AUTH.mode = 'signin'; authScreen(); }; const ps = $('#psel'); if (ps) ps.onchange = () => { if (ps.value === 'new') { location.hash = 'upload'; S.pid = null; return onboarding(); } S.pid = +ps.value; appScreen(); }; }
 
 function onboarding() {
   root().innerHTML = `${topbar()}<main class="wrap narrow"><div class="hero"><div><h1>Create a patient profile</h1><p>Upload the first set of documents - prescriptions, lab reports, scans, discharge summaries. We read name, age, sex, dates and every result from them.</p></div></div><div id="uploadpane"></div></main>`;

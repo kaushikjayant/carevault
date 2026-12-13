@@ -37,6 +37,8 @@ def providers():
 async def oauth_login(provider: str, request: Request):
     if not configured(provider):
         raise HTTPException(501, f"{provider.title()} sign-in is not configured on this server (set {provider.upper()}_CLIENT_ID and {provider.upper()}_CLIENT_SECRET)")
+    role = request.query_params.get("role", "patient")
+    request.session["signup_role"] = role if role in ("patient", "doctor") else "patient"        # only used if this turns out to be a NEW account
     return await _client(provider).authorize_redirect(request, str(request.url_for("oauth_cb", provider=provider)))
 
 
@@ -54,7 +56,8 @@ async def oauth_cb(provider: str, request: Request):
     if not email:
         raise HTTPException(400, "The provider did not share an email address")
     u = db.one("SELECT * FROM users WHERE email=?", (email,))
-    uid = u["id"] if u else db.insert("users", email=email, name=info.get("name", ""), provider=provider, role="patient", verified=0, created=time.time())
-    r = RedirectResponse("/")
+    role = request.session.pop("signup_role", "patient")
+    uid = u["id"] if u else db.insert("users", email=email, name=info.get("name", ""), provider=provider, role=role if role in ("patient", "doctor") else "patient", verified=0, created=time.time())
+    r = RedirectResponse("/#complete" if (not u and role == "doctor") else "/")        # new doctors must still give a registration number
     set_session(r, uid)
     return r

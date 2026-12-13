@@ -9,8 +9,11 @@ _LOCK = threading.RLock()
 _CONN = {}
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT, provider TEXT NOT NULL DEFAULT 'local',
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE, phone TEXT UNIQUE, name TEXT, provider TEXT NOT NULL DEFAULT 'local',
   pw TEXT, role TEXT NOT NULL DEFAULT 'patient', license TEXT, specialty TEXT, verified INTEGER NOT NULL DEFAULT 0, created REAL);
+CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS otps(id INTEGER PRIMARY KEY, phone TEXT NOT NULL, code TEXT NOT NULL, expires REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+  used INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS patients(id INTEGER PRIMARY KEY, owner_id INTEGER NOT NULL REFERENCES users(id), name TEXT NOT NULL, dob TEXT, sex TEXT,
   age INTEGER, city TEXT, lat REAL, lon REAL, created REAL);
 CREATE TABLE IF NOT EXISTS records(id INTEGER PRIMARY KEY, patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
@@ -36,9 +39,24 @@ def conn():
             c = sqlite3.connect(p, check_same_thread=False)
             c.row_factory = sqlite3.Row
             c.execute("PRAGMA foreign_keys=ON")
+            _migrate_users(c)
             c.executescript(SCHEMA)
             _CONN[p] = c
         return c
+
+
+def _migrate_users(c):
+    """Databases created before phone sign-in have users.email NOT NULL and no phone column: rebuild the table once."""
+    cols = [r[1] for r in c.execute("PRAGMA table_info(users)").fetchall()]
+    if not cols or "phone" in cols:
+        return
+    c.execute("PRAGMA foreign_keys=OFF")
+    c.executescript(SCHEMA.split("CREATE TABLE IF NOT EXISTS otps")[0].replace("CREATE TABLE IF NOT EXISTS users(", "CREATE TABLE users_new(", 1).split("CREATE TABLE IF NOT EXISTS patients(")[0])
+    c.execute("INSERT INTO users_new(id,email,name,provider,pw,role,license,specialty,verified,created) SELECT id,email,name,provider,pw,role,license,specialty,verified,created FROM users")
+    c.execute("DROP TABLE users")
+    c.execute("ALTER TABLE users_new RENAME TO users")
+    c.commit()
+    c.execute("PRAGMA foreign_keys=ON")
 
 
 def q(sql, args=()):
